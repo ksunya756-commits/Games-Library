@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Игровая витрина</title>
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-elevated: #0c1224;
+      --accent: #4fd1ff;
+      --accent-soft: rgba(79, 209, 255, 0.16);
+      --accent-strong: #00b3ff;
+      --text-main: #f5f7ff;
+      --text-muted: #a9b3ff;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --danger: #ff6b81;
+      --focus-outline: #ffd166;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.65);
+      --transition-fast: 150ms ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #11193b 0, #050816 40%, #02030a 100%);
+      color: var(--text-main);
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    body:focus-visible {
+      outline: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(5, 8, 22, 0.96), rgba(5, 8, 22, 0.86), transparent);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #ffffff 0, #b6f0ff 24%, #4fd1ff 50%, #005b88 80%);
+      box-shadow: 0 0 18px rgba(79, 209, 255, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #00131f;
+      font-size: 0.9rem;
+    }
+
+    .brand-text-main {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-text-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .header-helpers {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .hint-pill {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.4rem 0.8rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: linear-gradient(90deg, rgba(79, 209, 255, 0.09), rgba(132, 94, 247, 0.08));
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+
+    .hint-pill kbd {
+      border-radius: 999px;
+      padding: 0.15rem 0.45rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-size: 0.7rem;
+      background: rgba(5, 8, 22, 0.9);
+      color: var(--text-main);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .content {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 2.5rem;
+    }
+
+    .page-title {
+      margin: 0 0 0.25rem;
+      font-size: clamp(1.4rem, 2vw + 0.5rem, 1.9rem);
+      letter-spacing: 0.03em;
+    }
+
+    .page-subtitle {
+      margin: 0 0 1.25rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 620px;
+    }
+
+    .sections {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .section {
+      padding: 1rem 1.1rem 1.25rem;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(22, 35, 84, 0.9), rgba(5, 8, 22, 0.98));
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .section-title span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .section-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .ghost-button {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.25rem 0.7rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: radial-gradient(circle at top left, rgba(79, 209, 255, 0.25), rgba(5, 8, 22, 0.95));
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: background var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .ghost-button span.icon {
+      font-size: 0.95rem;
+    }
+
+    .ghost-button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(79, 209, 255, 0.8);
+      box-shadow: 0 0 0 1px rgba(79, 209, 255, 0.25);
+    }
+
+    .ghost-button:focus-visible {
+      outline: 2px solid var(--focus-outline);
+      outline-offset: 2px;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+    }
+
+    .carousel {
+      display: flex;
+      gap: 0.9rem;
+      overflow-x: auto;
+      padding: 0.1rem 0.1rem 0.2rem;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: 0.1rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(160, 185, 255, 0.8) rgba(7, 10, 32, 0.9);
+    }
+
+    .carousel::-webkit-scrollbar {
+      height: 7px;
+    }
+
+    .carousel::-webkit-scrollbar-track {
+      background: rgba(2, 3, 15, 0.9);
+      border-radius: 999px;
+    }
+
+    .carousel::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, rgba(79, 209, 255, 0.7), rgba(132, 94, 247, 0.8));
+      border-radius: 999px;
+    }
+
+    .card-button {
+      position: relative;
+      scroll-snap-align: start;
+      min-width: min(230px, 74vw);
+      max-width: 260px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: radial-gradient(circle at top, rgba(79, 209, 255, 0.16), rgba(5, 8, 22, 0.98));
+      padding: 0.6rem 0.6rem 0.65rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      cursor: pointer;
+      color: inherit;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .card-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.7);
+      border-color: rgba(79, 209, 255, 0.9);
+      background: radial-gradient(circle at top, rgba(79, 209, 255, 0.4), rgba(5, 8, 22, 0.98));
+    }
+
+    .card-button:focus-visible {
+      outline: 2px solid var(--focus-outline);
+      outline-offset: 2px;
+    }
+
+    .card-preview {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #101425, #050816);
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-preview::after {
+      content: "▶";
+      position: absolute;
+      inset: auto auto 8px 10px;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #ffffff 0, #ffd166 40%, #ff6ad5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #2f1030;
+      box-shadow: 0 0 10px rgba(255, 212, 102, 0.7);
+    }
+
+    .card-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .card-title span.status {
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(3, 9, 28, 0.9);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .card-title span.status.status-empty {
+      border-style: dashed;
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffd166;
+      background: rgba(65, 45, 15, 0.6);
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(5, 8, 22, 0.9);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .tag.tag-level {
+      background: rgba(18, 36, 94, 0.9);
+      border-color: rgba(79, 209, 255, 0.7);
+      color: #d9f7ff;
+    }
+
+    .tag.tag-type {
+      background: rgba(40, 19, 86, 0.9);
+      border-color: rgba(190, 141, 255, 0.8);
+      color: #f0e6ff;
+    }
+
+    .carousel-nav {
+      position: absolute;
+      inset: auto 0 -0.2rem 0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.4rem;
+      padding-top: 0.25rem;
+      pointer-events: none;
+    }
+
+    .carousel-nav button {
+      pointer-events: auto;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      width: 28px;
+      height: 28px;
+      background: radial-gradient(circle at top, rgba(79, 209, 255, 0.3), rgba(2, 5, 22, 0.98));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .carousel-nav button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(79, 209, 255, 0.9);
+      background: radial-gradient(circle at top, rgba(79, 209, 255, 0.6), rgba(2, 5, 22, 0.98));
+      box-shadow: 0 0 0 1px rgba(79, 209, 255, 0.3);
+    }
+
+    .carousel-nav button:focus-visible {
+      outline: 2px solid var(--focus-outline);
+      outline-offset: 2px;
+    }
+
+    dialog#gameDialog::backdrop {
+      background: radial-gradient(circle at top, rgba(79, 209, 255, 0.18), rgba(0, 0, 0, 0.86));
+      backdrop-filter: blur(6px);
+    }
+
+    dialog#gameDialog {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 20px;
+      padding: 0;
+      max-width: min(960px, 96vw);
+      width: 100%;
+      max-height: min(640px, 90vh);
+      background: radial-gradient(circle at top left, #141b3f, #050816 70%);
+      color: var(--text-main);
+      box-shadow: 0 26px 80px rgba(0, 0, 0, 0.9);
+    }
+
+    .dialog-inner {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .dialog-header {
+      padding: 0.8rem 1.1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .dialog-title-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .dialog-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .dialog-close {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.18), rgba(5, 8, 22, 0.98));
+      color: var(--text-main);
+      transition: transform var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .dialog-close:hover {
+      transform: translateY(-1px);
+      background: radial-gradient(circle at top, rgba(255, 107, 129, 0.5), rgba(5, 8, 22, 0.98));
+      border-color: rgba(255, 107, 129, 0.9);
+      box-shadow: 0 0 0 1px rgba(255, 107, 129, 0.35);
+    }
+
+    .dialog-close:focus-visible {
+      outline: 2px solid var(--focus-outline);
+      outline-offset: 2px;
+    }
+
+    .dialog-body {
+      padding: 0.75rem 1.1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      height: 100%;
+    }
+
+    .dialog-info {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .dialog-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .dialog-tag {
+      font-size: 0.72rem;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(5, 8, 22, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-muted);
+    }
+
+    .dialog-open-full {
+      font-size: 0.78rem;
+      padding: 0.2rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(79, 209, 255, 0.7);
+      background: radial-gradient(circle at top, rgba(79, 209, 255, 0.3), rgba(5, 8, 22, 0.95));
+      color: var(--text-main);
+      cursor: pointer;
+      transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .dialog-open-full:hover {
+      transform: translateY(-1px);
+      border-color: rgba(79, 209, 255, 1);
+      box-shadow: 0 0 0 1px rgba(79, 209, 255, 0.4);
+      background: radial-gradient(circle at top, rgba(79, 209, 255, 0.6), rgba(5, 8, 22, 0.98));
+    }
+
+    .dialog-open-full:focus-visible {
+      outline: 2px solid var(--focus-outline);
+      outline-offset: 2px;
+    }
+
+       .dialog-iframe-wrapper {
+      flex: 1;
+      min-height: 240px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: radial-gradient(circle at top, #111933, #050816 70%);
+      display: flex;
+      align-items: stretch;
+      justify-content: stretch;
+      transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+    }
+
+    /* Когда игровое окно в полноэкранном режиме */
+    .dialog-iframe-wrapper:fullscreen {
+      animation: fullscreen-pop 220ms ease-out;
+      box-shadow: 0 0 40px rgba(79, 209, 255, 0.5);
+    }
+
+    @keyframes fullscreen-pop {
+      from {
+        transform: scale(0.96);
+        opacity: 0.85;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .dialog-iframe-wrapper iframe {
+      border: none;
+      width: 100%;
+      height: 100%;
+    }
+
+
+    .empty-warning {
+      padding: 0.7rem 0.9rem;
+      border-radius: 12px;
+      background: rgba(64, 44, 10, 0.9);
+      border: 1px dashed rgba(255, 209, 102, 0.7);
+      color: #ffe9a9;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .empty-warning strong {
+      font-weight: 700;
+    }
+
+    .empty-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #ffd166;
+      box-shadow: 0 0 10px rgba(255, 209, 102, 0.9);
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        padding-inline: 1rem;
+      }
+
+      .dialog-body {
+        padding-inline: 0.8rem;
+      }
+
+      dialog#gameDialog {
+        max-height: 93vh;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="header-inner" role="banner">
+        <div class="brand" aria-label="Игровая витрина">
+          <div class="brand-badge" aria-hidden="true">GG</div>
+          <div>
+            <div class="brand-text-main">Game Gallery</div>
+            <div class="brand-text-sub">Ваши HTML‑игры в одном месте</div>
+          </div>
+        </div>
+        <div class="header-helpers" aria-hidden="true">
+          <div class="hint-pill">
+            <span>Esc — закрыть игру</span>
+            <kbd>Esc</kbd>
+          </div>
+          <div class="hint-pill">
+            <span>← → — листать карусель</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="content" aria-label="Список игровых секций">
+        <h1 class="page-title">Игровая витрина</h1>
+        <p class="page-subtitle">
+          Превью и быстрый доступ к вашим HTML‑играм. Нажмите на карточку, чтобы открыть игру во всплывающем окне.
+          Добавить новые игры можно, изменив только JSON‑массив внизу файла.
+        </p>
+        <div id="sections" class="sections" aria-live="polite"></div>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="gameDialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div class="dialog-title-wrapper">
+          <h2 id="dialogTitle" class="dialog-title">Название игры</h2>
+          <p id="dialogSubtitle" class="dialog-subtitle">Описание игры и подсказка по управлению</p>
+        </div>
+        <button type="button" class="dialog-close" id="dialogCloseBtn" aria-label="Закрыть игру">
+          ✕
+        </button>
+      </div>
+      <div class="dialog-body">
+       <div class="dialog-info">
+  <div class="dialog-actions" id="dialogTags" aria-label="Теги игры"></div>
+  <div class="dialog-actions" aria-hidden="true">
+    <span class="dialog-tag">Esc — закрыть</span>
+    <span class="dialog-tag">Shift+A — во весь экран</span>
+  </div>
+  <button type="button" class="dialog-open-full" id="dialogFullscreenBtn">
+    Развернуть игру на весь экран
+  </button>
+</div>
+
+        <div id="emptyWarning" class="empty-warning" hidden>
+          <span class="empty-dot" aria-hidden="true"></span>
+          <span><strong>Ссылка ещё не настроена.</strong> В JSON‑данных для этой игры поле <code>url</code> пока пустое. 
+            Вставьте сюда ссылку на свою игру и перезагрузите страницу.</span>
+        </div>
+        <div class="dialog-iframe-wrapper" aria-label="Игровое окно">
+          <iframe id="gameFrame" title="Игровое окно" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // =============================
+    // JSON‑данные с играми
+    // =============================
+    // Чтобы добавить свои игры:
+    // 1) Скопируйте любой объект game внутри нужного section.games.
+    // 2) Поменяйте title, preview, tags и url.
+    // 3) Не трогайте остальной код — всё отрисуется автоматически.
+
+  const gameSections = [
+  {
+    id: "main",
+    title: "Игры",
+    description: "Две добавленные игры.",
+    games: [
+      {
+        id: "maze",
+        title: "Irregular Verbs Maze",
+        preview: "https://i.postimg.cc/064kDdr6/maze-png.png",          // ← правильный путь
+        tags: ["A2", "Maze", "Quiz"],
+        levelTag: "A2",
+        typeTag: "Maze",
+        url: "https://ksunya756-commits.github.io/maze/"
+      },
+      {
+        id: "tictactoe",
+        title: "Have got / Has got Tic-Tac-Toe",
+        preview: "https://i.postimg.cc/1gdmwc4n/ttt-png.png",           // ← правильный путь
+        tags: ["A1", "Grammar", "Game"],
+        levelTag: "A1",
+        typeTag: "Game",
+        url: "https://ksunya756-commits.github.io/ttt/"
+      }
+    ]
+  }
+];
+
+    // ==============
+    // Генерация DOM
+    // ==============
+
+    const sectionsRoot = document.getElementById("sections");
+    const dialogEl = document.getElementById("gameDialog");
+    const dialogTitleEl = document.getElementById("dialogTitle");
+    const dialogSubtitleEl = document.getElementById("dialogSubtitle");
+    const dialogTagsEl = document.getElementById("dialogTags");
+    const dialogCloseBtn = document.getElementById("dialogCloseBtn");
+        const gameFrame = document.getElementById("gameFrame");
+    const emptyWarning = document.getElementById("emptyWarning");
+    const dialogFullscreenBtn = document.getElementById("dialogFullscreenBtn");
+
+
+    let lastFocusedCard = null;
+
+    function createSection(section) {
+      const sectionEl = document.createElement("section");
+      sectionEl.className = "section";
+      sectionEl.setAttribute("aria-label", section.title);
+
+      const headerEl = document.createElement("div");
+      headerEl.className = "section-header";
+
+      const titleEl = document.createElement("div");
+      titleEl.className = "section-title";
+      titleEl.innerHTML = `<span>${section.title}</span><span>${section.description || ""}</span>`;
+
+      const actionsEl = document.createElement("div");
+      actionsEl.className = "section-actions";
+      const scrollHintBtn = document.createElement("button");
+      scrollHintBtn.type = "button";
+      scrollHintBtn.className = "ghost-button";
+      scrollHintBtn.innerHTML = '<span class="icon" aria-hidden="true">⇤⇥</span><span>Прокрутите, чтобы увидеть все игры</span>';
+      scrollHintBtn.addEventListener("click", () => {
+        const carousel = sectionEl.querySelector(".carousel");
+        if (carousel) {
+          carousel.scrollBy({ left: 220, behavior: "smooth" });
+        }
+      });
+      actionsEl.appendChild(scrollHintBtn);
+
+      headerEl.appendChild(titleEl);
+      headerEl.appendChild(actionsEl);
+
+      const wrapperEl = document.createElement("div");
+      wrapperEl.className = "carousel-wrapper";
+
+      const carouselEl = document.createElement("div");
+      carouselEl.className = "carousel";
+      carouselEl.setAttribute("role", "list");
+      carouselEl.dataset.sectionId = section.id;
+
+      section.games.forEach((game) => {
+        const isUrlEmpty = !game.url;
+
+        const cardBtn = document.createElement("button");
+        cardBtn.type = "button";
+        cardBtn.className = "card-button";
+        cardBtn.setAttribute("role", "listitem");
+        cardBtn.setAttribute("aria-label", game.title + (isUrlEmpty ? " (ссылка ещё не заполнена)" : ""));
+        cardBtn.dataset.url = game.url || "";
+        cardBtn.dataset.title = game.title;
+        cardBtn.dataset.section = section.title;
+        cardBtn.dataset.tags = (game.tags || []).join(", ");
+
+        const previewEl = document.createElement("div");
+        previewEl.className = "card-preview";
+        const imgEl = document.createElement("img");
+        imgEl.src = game.preview;
+        imgEl.alt = "Превью игры: " + game.title;
+        previewEl.appendChild(imgEl);
+
+        const titleRow = document.createElement("div");
+        titleRow.className = "card-title";
+        const titleText = document.createElement("span");
+        titleText.textContent = game.title;
+        const statusBadge = document.createElement("span");
+        statusBadge.className = "status" + (isUrlEmpty ? " status-empty" : "");
+        statusBadge.textContent = isUrlEmpty ? "link: TODO" : "готово";
+        titleRow.appendChild(titleText);
+        titleRow.appendChild(statusBadge);
+
+        const tagsRow = document.createElement("div");
+        tagsRow.className = "card-tags";
+
+        if (game.levelTag) {
+          const levelTag = document.createElement("span");
+          levelTag.className = "tag tag-level";
+          levelTag.textContent = game.levelTag;
+          tagsRow.appendChild(levelTag);
+        }
+
+        if (game.typeTag) {
+          const typeTag = document.createElement("span");
+          typeTag.className = "tag tag-type";
+          typeTag.textContent = game.typeTag;
+          tagsRow.appendChild(typeTag);
+        }
+
+        (game.tags || []).forEach((t) => {
+          const tag = document.createElement("span");
+          tag.className = "tag";
+          tag.textContent = t;
+          tagsRow.appendChild(tag);
+        });
+
+        cardBtn.appendChild(previewEl);
+        cardBtn.appendChild(titleRow);
+        cardBtn.appendChild(tagsRow);
+
+        cardBtn.addEventListener("click", () => openGameModal(cardBtn));
+
+        carouselEl.appendChild(cardBtn);
+      });
+
+      const navEl = document.createElement("div");
+      navEl.className = "carousel-nav";
+
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.setAttribute("aria-label", "Прокрутить карусель влево");
+      prevBtn.textContent = "◀";
+      prevBtn.addEventListener("click", () => {
+        carouselEl.scrollBy({ left: -240, behavior: "smooth" });
+      });
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.setAttribute("aria-label", "Прокрутить карусель вправо");
+      nextBtn.textContent = "▶";
+      nextBtn.addEventListener("click", () => {
+        carouselEl.scrollBy({ left: 240, behavior: "smooth" });
+      });
+
+      navEl.appendChild(prevBtn);
+      navEl.appendChild(nextBtn);
+
+      wrapperEl.appendChild(carouselEl);
+      wrapperEl.appendChild(navEl);
+
+      sectionEl.appendChild(headerEl);
+      sectionEl.appendChild(wrapperEl);
+
+      return sectionEl;
+    }
+
+    function renderSections() {
+      gameSections.forEach((section) => {
+        const sectionEl = createSection(section);
+        sectionsRoot.appendChild(sectionEl);
+      });
+    }
+
+    renderSections();
+
+
+
+    // =====================
+    // Работа с модальным окном
+    // =====================
+
+    function openGameModal(cardBtn) {
+      const url = cardBtn.dataset.url;
+      const title = cardBtn.dataset.title;
+      const tags = cardBtn.dataset.tags || "";
+      const sectionTitle = cardBtn.dataset.section || "";
+
+      lastFocusedCard = cardBtn;
+
+      dialogTitleEl.textContent = title;
+      dialogTagsEl.innerHTML = "";
+
+      if (tags) {
+        tags.split(",").forEach((t) => {
+          const trimmed = t.trim();
+          if (!trimmed) return;
+          const span = document.createElement("span");
+          span.className = "dialog-tag";
+          span.textContent = trimmed;
+          dialogTagsEl.appendChild(span);
+        });
+      }
+
+      dialogSubtitleEl.textContent = sectionTitle
+        ? `Секция: ${sectionTitle}. Управление как в обычной HTML‑игре`
+        : "Управление как в обычной HTML‑игре";
+
+      if (!url) {
+        // Пустая ссылка — показываем предупреждение и не ставим src
+        emptyWarning.hidden = false;
+        gameFrame.removeAttribute("src");
+      } else {
+        emptyWarning.hidden = true;
+        gameFrame.src = url;
+      }
+
+      if (typeof dialogEl.showModal === "function") {
+        dialogEl.showModal();
+      } else {
+        // Фолбэк для старых браузеров
+        dialogEl.setAttribute("open", "true");
+      }
+
+      dialogCloseBtn.focus();
+    }
+
+        function closeGameModal() {
+      if (dialogEl.open) {
+        dialogEl.close();
+      } else {
+        dialogEl.removeAttribute("open");
+      }
+      // Очищаем src, чтобы игра останавливалась
+      gameFrame.removeAttribute("src");
+      emptyWarning.hidden = true;
+
+      if (lastFocusedCard && typeof lastFocusedCard.focus === "function") {
+        lastFocusedCard.focus();
+      }
+    }
+
+    // Разворот игры на весь экран
+    function enterFullscreen() {
+      const wrapper = document.querySelector(".dialog-iframe-wrapper");
+      if (!wrapper) return;
+
+      if (wrapper.requestFullscreen) {
+        wrapper.requestFullscreen();
+      } else if (wrapper.webkitRequestFullscreen) {
+        wrapper.webkitRequestFullscreen();
+      } else if (wrapper.msRequestFullscreen) {
+        wrapper.msRequestFullscreen();
+      }
+    }
+
+    dialogCloseBtn.addEventListener("click", closeGameModal);
+
+    // Кнопка «Развернуть игру на весь экран»
+    if (dialogFullscreenBtn) {
+      dialogFullscreenBtn.addEventListener("click", enterFullscreen);
+    }
+
+
+        dialogEl.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      closeGameModal();
+    });
+
+    window.addEventListener("keydown", (event) => {
+      // Esc — закрыть модалку
+      if (event.key === "Escape" && dialogEl.open) {
+        event.preventDefault();
+        closeGameModal();
+        return;
+      }
+
+      // Shift + A — развернуть игру на весь экран
+      if (dialogEl.open && event.key.toLowerCase() === "a" && event.shiftKey) {
+        event.preventDefault();
+        enterFullscreen();
+      }
+    });
+
+
+    // Навигация стрелками по горизонтальным каруселям
+    window.addEventListener("keydown", (event) => {
+      const active = document.activeElement;
+      if (dialogEl.open) return; // когда диалог открыт, не скроллим карусели
+
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        const carousels = Array.from(document.querySelectorAll(".carousel"));
+        if (!carousels.length) return;
+
+        let targetCarousel = null;
+        const activeCarousel = active && active.closest ? active.closest(".carousel") : null;
+
+        if (activeCarousel) {
+          targetCarousel = activeCarousel;
+        } else {
+          targetCarousel = carousels[0];
+        }
+
+        if (!targetCarousel) return;
+
+        const distance = 260;
+        if (event.key === "ArrowRight") {
+          targetCarousel.scrollBy({ left: distance, behavior: "smooth" });
+        } else if (event.key === "ArrowLeft") {
+          targetCarousel.scrollBy({ left: -distance, behavior: "smooth" });
+        }
+      }
+    });
+  </script>
+</body>
+</html>
